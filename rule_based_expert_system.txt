@@ -1,0 +1,10 @@
+fever.
+cough.
+headache.
+disease(flu) :- fever, cough.
+disease(cold) :- cough, headache.
+disease(malaria) :- fever, headache.
+diagnose :-
+	disease(X),
+	write('Possible disease:'),write(X), nl.
+% Just write diagnose. and press Ctrl+Enter. Enter the disease like flu/cold etc

@@ -1,0 +1,24 @@
+% Facts (Family members)
+parent(john, mary).
+parent(john, sam).
+parent(mary, anna).
+parent(sam, tom).
+
+male(john).
+male(sam).
+male(tom).
+
+female(mary).
+female(anna).
+
+% Rules
+father(X, Y) :- parent(X, Y), male(X).
+mother(X, Y) :- parent(X, Y), female(X).
+grandparent(X, Y) :- parent(X, Z), parent(Z, Y).
+sibling(X, Y) :- parent(Z, X), parent(Z, Y), X \= Y.
+
+%Example to run
+% ?- father(john, mary).
+% ?- mother(mary, anna).
+% ?- grandparent(john, anna).
+% ?- sibling(mary, sam).
